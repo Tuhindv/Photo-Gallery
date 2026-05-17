@@ -1,0 +1,205 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, sans-serif;
+
+  background:
+  radial-gradient(circle at top left, #3a1c71 0%, transparent 35%),
+  radial-gradient(circle at bottom right, #1f4068 0%, transparent 35%),
+  linear-gradient(135deg, #0f0f0f, #141414, #000);
+
+  color:white;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+  text-align:center;
+  padding:50px 20px;
+}
+
+header h1{
+  font-size:42px;
+  margin-bottom:10px;
+
+  background:linear-gradient(90deg,#ffffff,#b8b8b8);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  letter-spacing:2px;
+}
+
+header p{
+  color:#cfcfcf;
+  font-size:18px;
+}
+
+/* GALLERY */
+
+.gallery{
+  width:90%;
+  margin:auto;
+
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+
+  padding-bottom:50px;
+}
+
+/* CARD */
+
+.card{
+  overflow:hidden;
+  border-radius:18px;
+  cursor:pointer;
+
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(5px);
+
+  box-shadow:
+  0 5px 15px rgba(0,0,0,0.5),
+  0 0 20px rgba(255,255,255,0.05);
+
+  transition:0.4s ease;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.8),
+  0 0 25px rgba(138,43,226,0.2);
+}
+
+.card img{
+  width:100%;
+  height:300px;
+
+  object-fit:cover;
+
+  transition:0.5s ease;
+}
+
+.card:hover img{
+  transform:scale(1.1);
+}
+
+/* LIGHTBOX */
+
+.lightbox{
+  position:fixed;
+  top:0;
+  left:0;
+
+  width:100%;
+  height:100%;
+
+  background:rgba(0,0,0,0.96);
+
+  display:none;
+  justify-content:center;
+  align-items:center;
+
+  z-index:9999;
+
+  animation:fadeIn 0.3s ease;
+}
+
+.lightbox img{
+  width:100%;
+  height:100%;
+
+  object-fit:contain;
+
+  padding:20px;
+}
+
+/* CLOSE BUTTON */
+
+#closeBtn{
+  position:absolute;
+  top:20px;
+  right:35px;
+
+  font-size:50px;
+  color:white;
+
+  cursor:pointer;
+
+  z-index:10000;
+
+  transition:0.3s;
+}
+
+#closeBtn:hover{
+  transform:scale(1.2);
+  color:#b8b8b8;
+}
+
+/* FADE ANIMATION */
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+  }
+
+  to{
+    opacity:1;
+  }
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:#111;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#555;
+  border-radius:10px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:#888;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+  header{
+    padding:35px 15px;
+  }
+
+  header h1{
+    font-size:30px;
+  }
+
+  header p{
+    font-size:15px;
+  }
+
+  .gallery{
+    gap:18px;
+  }
+
+  .card img{
+    height:250px;
+  }
+
+  #closeBtn{
+    font-size:40px;
+    right:20px;
+  }
+}
